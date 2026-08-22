@@ -1,0 +1,32 @@
+.Playlist {
+    align-items: center;
+    background-color: #212121CC;
+    display: flex;
+    flex-direction: column;
+    max-height: 950px;
+    padding: 2.25rem 1.25rem;
+    width: 40%;
+}
+
+.Playlist input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #535353;
+    color: #b3b3b3;
+    font-size: 1.5rem;
+    outline: 0;
+    width: 100%;
+}
+
+.PlaylistButton {
+    border-width: 0;
+    background-color: #1db954;
+    border-radius: 50px;
+    color: #121212;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0.75rem 0;
+    margin-top: 1.25rem;
+    text-align: center;
+    width: 10rem;
+}

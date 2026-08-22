@@ -1,13 +1,17 @@
 import React from 'react';
 
+import './Playlist.css'
+
 import TrackList from '../TrackList/TrackList'
 
 function Playlist() {
     return(
         <div className='Playlist'>
-            <input></input>
+            <input />
             <TrackList />
-            <button></button>
+            <button className='PlaylistButton'>
+                SAVE TO SPOTIFY
+            </button>
         </div>
     );
 };

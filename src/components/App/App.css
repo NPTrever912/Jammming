@@ -1,0 +1,32 @@
+body,
+html,
+#root {
+    height: 100%;
+}
+
+html {
+    font-size: 16px;
+}
+
+h1 {
+    background-color: #212121;
+    color: #b3b3b3;
+    font-size: 1.75rem;
+    padding: 0.75rem 0;
+    text-align: center;
+}
+
+.App {
+    background-image: url(./jammming-background.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+    padding: 0 15% 10% 15%;
+}
+
+.App-interface {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}

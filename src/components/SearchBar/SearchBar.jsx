@@ -1,10 +1,13 @@
 import React from 'react';
+import './SearchBar.css'
 
 function SearchBar() {
     return(
         <div className='SearchBar'>
-            <input></input>
-            <button></button>
+            <input placeholder='Enter A Song Title' />
+            <button className="SearchButton">
+                SEARCH
+            </button>
         </div>
     );
 };
