@@ -1,0 +1,6 @@
+.Track-info {
+    display: flex;
+    flex-direction: column;
+    height: 64px;
+    justify-content: center;
+}
