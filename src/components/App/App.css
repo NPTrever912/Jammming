@@ -39,3 +39,8 @@ h2 {
     justify-content: space-between;
     width: 100%;
 }
+
+.highlight {
+    color: #1db954;
+    font-weight: 700;
+}

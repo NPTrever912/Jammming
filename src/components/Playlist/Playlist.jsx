@@ -4,11 +4,13 @@ import './Playlist.css'
 
 import TrackList from '../TrackList/TrackList'
 
-function Playlist() {
+function Playlist(props) {
     return(
         <div className='Playlist'>
-            <input />
-            <TrackList />
+            <input defaultValue={props.playlistName} />
+            <TrackList 
+              tracks={props.playlistTracks}
+            />
             <button className='PlaylistButton'>
                 SAVE TO SPOTIFY
             </button>
