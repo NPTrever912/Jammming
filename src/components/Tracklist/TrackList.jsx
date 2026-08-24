@@ -1,11 +1,20 @@
 import React from 'react';
 
-import Track from '../Track/Track'
+import './TrackList.css'
 
-function TrackList() {
+import Track from '../Track/Track';
+
+function TrackList(props) {
     return(
         <div className='TrackList'>
-            <Track />
+            {props.tracks.map((track) => {
+              return (
+                <Track 
+                  track={track}
+                  key={track.id}
+                />
+              );
+            })}
         </div>
     );
 };
