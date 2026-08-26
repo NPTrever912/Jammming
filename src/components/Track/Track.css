@@ -1,3 +1,19 @@
+.Track {
+    align-items: center;
+    border-bottom: 1px solid #ffffffdd;
+    display: flex;
+    justify-content: space-between;
+}
+
+.Track-add {
+    color: #ffffff;
+    cursor: pointer;
+    background-color: #00000000;
+    border: 0px;
+    font-size: 1rem;
+    padding: 1rem;
+}
+
 .Track-info {
     display: flex;
     flex-direction: column;
@@ -6,11 +22,11 @@
 }
 
 .Track-info h3 {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.35rem;
 }
 
 .Track-info p {
-    color: #FFFFFFDD;
-    font-size: 0.85rem;
-    font-weight: 300;
+    color: #ffffffdd;
+    font-size: 0.9rem;
+    font-weight: 200;
 }

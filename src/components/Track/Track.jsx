@@ -10,7 +10,13 @@ function Track(props) {
                 <p>
                     {props.track.artist} | {props.track.album}
                 </p>
+                
             </div>
+            <button 
+              className='Track-add' 
+              onClick={() => props.onAdd(props.track)} >
+                +
+            </button>
         </div>
     );
 };
