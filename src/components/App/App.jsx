@@ -11,18 +11,21 @@ function App() {
         artist: 'The Cure',
         album: 'Wish',
         id: 1,
+        uri: 'spotify:track:4RzI4cQpnS5rQH8ZeFRlgr',
     },
     {
         name: 'Ants Marching',
         artist: 'Dave Matthews Band',
         album: 'Under the Table and Dreaming',
         id: 2,
+        uri: 'spotify:track:2FfZg072w8RoxlMOR7M4CT',
     },
     {
         name: 'Love & Hate',
         artist: 'Michael Kiwanuka',
         album: 'Love & Hate',
         id: 3,
+        uri: 'spotify:track:7oOEFDLSQscl0uGulnIEmG',
     }]);
     const [playlistName, setPlaylistName] = useState("New Playlist");
     const [playlistTracks, setPlaylistTracks] = useState([]);
@@ -46,6 +49,11 @@ function App() {
         setPlaylistName(name);
     }, []);
 
+    const savePlaylist = useCallback(() => {
+      const trackUris = playlistTracks.map((track) => track.uri);
+      return trackUris; 
+    }, [playlistName, playlistTracks]);
+
     return(
         <div>
             <h1><span className='highlight'>Jam</span>mming</h1>
@@ -58,6 +66,7 @@ function App() {
                       playlistTracks={playlistTracks}
                       onNameChange ={updatePlaylistName}
                       onRemove={removeTrack}
+                      onSave={savePlaylist}
                     />
                 </div>
             </div>

@@ -23,7 +23,7 @@ function Playlist(props) {
               isRemoval={true}
               onRemove={props.onRemove}
             />
-            <button className='PlaylistButton'>
+            <button className='PlaylistButton' onClick={props.onSave}>
                 SAVE TO SPOTIFY
             </button>
         </div>
