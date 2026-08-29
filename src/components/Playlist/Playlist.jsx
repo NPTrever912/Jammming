@@ -1,13 +1,23 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 
 import './Playlist.css'
 
 import TrackList from '../TrackList/TrackList'
 
 function Playlist(props) {
+    const handleNameChange = useCallback(
+      (event) => {
+        props.onNameChange(event.target.value);  
+      },
+      [props.onNameChange]
+    );
+
     return(
         <div className='Playlist'>
-            <input defaultValue={props.playlistName} />
+            <input 
+                onChange={handleNameChange} 
+                defaultValue={props.playlistName} 
+            />
             <TrackList 
               tracks={props.playlistTracks}
               isRemoval={true}

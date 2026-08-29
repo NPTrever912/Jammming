@@ -40,7 +40,11 @@ function App() {
         setPlaylistTracks((prevTracks) => 
           prevTracks.filter((currentTrack) => currentTrack.id !== track.id)
         );
-    }, [])
+    }, []);
+
+    const updatePlaylistName = useCallback((name) => {
+        setPlaylistName(name);
+    }, []);
 
     return(
         <div>
@@ -52,6 +56,7 @@ function App() {
                     <Playlist 
                       playlistName={playlistName}
                       playlistTracks={playlistTracks}
+                      onNameChange ={updatePlaylistName}
                       onRemove={removeTrack}
                     />
                 </div>
