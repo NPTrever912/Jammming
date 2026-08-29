@@ -10,6 +10,8 @@ function Playlist(props) {
             <input defaultValue={props.playlistName} />
             <TrackList 
               tracks={props.playlistTracks}
+              isRemoval={true}
+              onRemove={props.onRemove}
             />
             <button className='PlaylistButton'>
                 SAVE TO SPOTIFY
