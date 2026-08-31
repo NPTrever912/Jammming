@@ -22,10 +22,10 @@ const base64encode = (input) => {
 
 /* Request User Authorization */
 const clientId = '78d9b0c5b2a041158beb3e5938b41bfc';
-const redirectUri = 'http://localhost:5173/';
+const redirectUri = 'http://127.0.0.1:5173/';
 
 const Spotify = {
-    const redirectToSpotify = async () => {
+    async redirectToSpotify() {
         const codeVerifier  = generateRandomString(64);
         const hashed = await sha256(codeVerifier)
         const codeChallenge = base64encode(hashed);
@@ -48,7 +48,7 @@ const Spotify = {
         window.location.href = authUrl.toString();
     },
 
-    const getToken = async () => {
+    async getAccessToken() {
         const accessToken = window.localStorage.getItem('access_token');
         const expiresAt = window.localStorage.getItem('expires_at');
 
@@ -62,8 +62,6 @@ const Spotify = {
 
         if (code) {
             const codeVerifier = localStorage.getItem('code_verifier');
-            window.history.pushState('Access Token', null, '/');
-
             const url = "https://accounts.spotify.com/api/token";
         
             const payload = {
@@ -88,13 +86,37 @@ const Spotify = {
 
                 window.localStorage.setItem('access_token', response.access_token);
                 window.localStorage.setItem('expires_at', expirationTime);
-                return data.access_token;
+                window.history.pushState('Access Token', null, '/');
+                return response.access_token;
+            } else {
+                console.error("Token exchange failed:", response);
+                window.history.pushState('Access Token', null, '/');
+                return null;
             };
-        } else {
-            await this.redirectToSpotify();
-        }
-        return null;
-    }
+        } 
+    },
+
+    async search(term) {
+        const accessToken = await Spotify.getAccessToken();
+        return fetch(`https://api.spotify.com/v1/search?type=track&q=${term}`, {
+            headers: { 
+                Authorization: `Bearer ${accessToken}`
+            }
+        }).then(response => {
+            return response.json();
+        }).then(jsonResponse => {
+            if(!jsonResponse.tracks) {
+                return [];
+            }
+            return jsonResponse.tracks.items.map(track => ({
+                id: track.id,
+                name: track.name,
+                artist: track.artists[0].name, 
+                album: track.album.name,
+                uri: track.uri,
+            }))
+        })
+    },
 };
 
 export default Spotify;

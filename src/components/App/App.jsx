@@ -3,30 +3,11 @@ import "./App.css";
 
 import Playlist from '../Playlist/Playlist';
 import SearchBar from '../SearchBar/SearchBar';
-import SearchResults from '../SearchResults/SearchResults';  
+import SearchResults from '../SearchResults/SearchResults';
+import Spotify from '../../util/Spotify';
 
 function App() {
-    const [searchResults, setSearchResults] = useState([{
-        name: 'Doing the Unstuck',
-        artist: 'The Cure',
-        album: 'Wish',
-        id: 1,
-        uri: 'spotify:track:4RzI4cQpnS5rQH8ZeFRlgr',
-    },
-    {
-        name: 'Ants Marching',
-        artist: 'Dave Matthews Band',
-        album: 'Under the Table and Dreaming',
-        id: 2,
-        uri: 'spotify:track:2FfZg072w8RoxlMOR7M4CT',
-    },
-    {
-        name: 'Love & Hate',
-        artist: 'Michael Kiwanuka',
-        album: 'Love & Hate',
-        id: 3,
-        uri: 'spotify:track:7oOEFDLSQscl0uGulnIEmG',
-    }]);
+    const [searchResults, setSearchResults] = useState([]);
     const [playlistName, setPlaylistName] = useState("New Playlist");
     const [playlistTracks, setPlaylistTracks] = useState([]);
 
@@ -54,11 +35,15 @@ function App() {
       return trackUris; 
     }, [playlistName, playlistTracks]);
 
+    const search = useCallback((term) => {
+        Spotify.search(term).then(setSearchResults);
+    }, []);
+
     return(
         <div>
             <h1><span className='highlight'>Jam</span>mming</h1>
             <div className='App'>
-                <SearchBar />
+                <SearchBar onSearch={search} />
                 <div className='App-interface'>
                     <SearchResults searchResults={searchResults} onAdd={addTrack} />
                     <Playlist 
