@@ -16,7 +16,7 @@ function Playlist(props) {
         <div className='Playlist'>
             <input 
                 onChange={handleNameChange} 
-                defaultValue={props.playlistName} 
+                value={props.playlistName} 
             />
             <TrackList 
               tracks={props.playlistTracks}

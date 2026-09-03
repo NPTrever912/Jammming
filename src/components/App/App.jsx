@@ -30,14 +30,17 @@ function App() {
         setPlaylistName(name);
     }, []);
 
-    const savePlaylist = useCallback(() => {
-      const trackUris = playlistTracks.map((track) => track.uri);
-      return trackUris; 
-    }, [playlistName, playlistTracks]);
 
     const search = useCallback((term) => {
         Spotify.search(term).then(setSearchResults);
     }, []);
+
+    const savePlaylist = useCallback(async () => {
+        const trackUris = playlistTracks.map((track) => track.uri);
+        await Spotify.savePlaylist(playlistName, trackUris); 
+            setPlaylistName("New Playlist");
+            setPlaylistTracks([]);
+        }, [playlistName, playlistTracks])
 
     return(
         <div>

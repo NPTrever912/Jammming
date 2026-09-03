@@ -38,7 +38,7 @@ const Spotify = {
         const params =  {
             response_type: 'code',
             client_id: clientId,
-             scope,
+            scope: scope,
             code_challenge_method: 'S256',
             code_challenge: codeChallenge,
             redirect_uri: redirectUri,
@@ -93,12 +93,15 @@ const Spotify = {
                 window.history.pushState('Access Token', null, '/');
                 return null;
             };
+        } else {
+            Spotify.redirectToSpotify();
+            return null
         } 
     },
 
     async search(term) {
         const accessToken = await Spotify.getAccessToken();
-        return fetch(`https://api.spotify.com/v1/search?type=track&q=${term}`, {
+        return fetch(`https://api.spotify.com/v1/search?type=track&q=${term}&limit=10`, {
             headers: { 
                 Authorization: `Bearer ${accessToken}`
             }
@@ -117,6 +120,33 @@ const Spotify = {
             }))
         })
     },
+
+    async savePlaylist(name, trackUris) {
+        if (!name || !trackUris.length) {
+            return;
+        }
+
+        const accessToken = await Spotify.getAccessToken();
+        const headers = {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+        };
+        
+        const playlistResponse = await fetch(`https://api.spotify.com/v1/me/playlists`, {
+                headers: headers,
+                method: 'POST',
+                body: JSON.stringify({ name: name, public: true })
+        });
+        const playlistData = await playlistResponse.json();
+        const playlistId = playlistData.id;
+            
+        return await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/items`, {
+                headers: headers,
+                method: 'POST',
+                body: JSON.stringify({ uris: trackUris })    
+        });
+    }
 };
+    
 
 export default Spotify;
