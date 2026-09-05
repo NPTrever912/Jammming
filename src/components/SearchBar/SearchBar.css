@@ -10,6 +10,7 @@
     border-radius: 3px;
     font-size: 1rem;
     margin-bottom: 2.25rem;
+    outline-color: #1db954;
     padding: 0.85rem 0;
     text-align: center;
     width: 275px;
@@ -20,10 +21,21 @@
     background-color: #212121;
     border: 0px;
     border-radius: 50px;
+    box-shadow: 0 5px 5px #1db95480;
     cursor: pointer;
     font-size: 0.85rem;
     font-weight: 550;
     padding: 0.75rem 0;
     text-align: center;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
     width: 8rem;
+}
+
+.SearchButton:active {
+    box-shadow: 0 2px 2px #21212180;
+    transform: translateY(3px);
+}
+
+.SearchButton:hover {
+    color: #1db954;
 }

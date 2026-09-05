@@ -135,7 +135,7 @@ const Spotify = {
         const playlistResponse = await fetch(`https://api.spotify.com/v1/me/playlists`, {
                 headers: headers,
                 method: 'POST',
-                body: JSON.stringify({ name: name, public: true })
+                body: JSON.stringify({ name: name, description: "New playlist description", public: true })
         });
         const playlistData = await playlistResponse.json();
         const playlistId = playlistData.id;

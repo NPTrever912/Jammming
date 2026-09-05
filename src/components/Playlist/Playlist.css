@@ -8,6 +8,12 @@
     width: 40%;
 }
 
+@media only screen and (max-width: 1020px) {
+    .Playlist {
+        width: 90%;
+    }
+}
+
 .Playlist input {
     background: transparent;
     border: 0;
@@ -23,6 +29,7 @@
     border-width: 0;
     background-color: #1db954;
     border-radius: 50px;
+    box-shadow: 0 5px 5px;
     color: #121212;
     cursor: pointer;
     font-size: 0.85rem;
@@ -30,5 +37,15 @@
     padding: 0.75rem 0;
     margin-top: 1.25rem;
     text-align: center;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
     width: 10rem;
+}
+
+.PlaylistButton:active {
+    box-shadow: 0 2px 2px #21212180;
+    transform: translateY(3px);
+}
+
+.PlaylistButton:hover {
+    background-color: #006400;
 }

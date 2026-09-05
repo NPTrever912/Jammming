@@ -5,13 +5,24 @@
     justify-content: space-between;
 }
 
+
 .Track-action {
     color: #ffffff;
     cursor: pointer;
     background-color: #00000000;
     border: 0px;
     font-size: 1rem;
-    padding: 1rem;
+    padding: 0.5rem;
+    transition: transform 0.1s ease;
+}
+
+.Track-action:active {
+    transform: translateY(3px)
+}
+
+.Track-action:hover {
+    background-color: #1db95480;
+    box-shadow: 0 3px 3px #21212180;
 }
 
 .Track-info {
