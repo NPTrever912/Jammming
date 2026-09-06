@@ -2,7 +2,7 @@ import React from 'react';
 
 import './TrackList.css'
 
-import Track from '../Track/Track';
+import Track from '../Track/Track.jsx';
 
 function TrackList(props) {
     return(

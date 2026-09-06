@@ -1,5 +1,6 @@
 .SearchResults {
     background-color: #212121CC;
+    box-shadow: 0 5px 5px #212121;
     height: 790px;
     padding: 0.85rem;
     width: 50%;
