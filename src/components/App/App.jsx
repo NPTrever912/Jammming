@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import "./App.css";
 
-import Playlist from '../Playlist/Playlist.jsx';
-import SearchBar from '../SearchBar/SearchBar.jsx';
-import SearchResults from '../SearchResults/SearchResults.jsx';
-import Spotify from '../../util/Spotify.js';
+import Playlist from '@/components/Playlist/Playlist.jsx';
+import SearchBar from '@/components/SearchBar/SearchBar.jsx';
+import SearchResults from '@/components/SearchResults/SearchResults.jsx';
+import Spotify from '@/util/Spotify.js';
 
 function App() {
     const [searchResults, setSearchResults] = useState([]);

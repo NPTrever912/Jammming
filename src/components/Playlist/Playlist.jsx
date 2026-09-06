@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 
 import './Playlist.css'
 
-import TrackList from '../TrackList/TrackList.jsx'
+import TrackList from '@/components/TrackList/TrackList.jsx'
 
 function Playlist(props) {
     const handleNameChange = useCallback(
