@@ -22,7 +22,7 @@ const base64encode = (input) => {
 
 /* Request User Authorization */
 const clientId = '78d9b0c5b2a041158beb3e5938b41bfc';
-const redirectUri = 'http://127.0.0.1:5173/';
+const redirectUri = window.location.origin + '/';
 
 const Spotify = {
     async redirectToSpotify() {
